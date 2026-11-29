@@ -1,0 +1,50 @@
+{
+  "name": "ankura-belajar",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node server/server.mjs",
+    "test:auth": "node scripts/test-auth.mjs",
+    "lessons": "node scripts/lessons.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "audit": "node scripts/audit-all.mjs",
+    "shots": "node scripts/shots.mjs",
+    "verify": "npm run build && npm run check:content && npm run test:auth && npm run test:edge && npm run audit",
+    "docs:map": "node scripts/gen-curriculum-map.mjs",
+    "test:edge": "node scripts/test-edge.mjs"
+  },
+  "dependencies": {
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Media belajar berbasis web untuk SD/SDIT, disajikan oleh guru atau orang tua. Hanya untuk penggunaan non-komersial.",
+  "keywords": [
+    "education",
+    "indonesia",
+    "sd",
+    "sd",
+    "presentation",
+    "react",
+    "vite",
+    "motion",
+    "non-commercial"
+  ]
+}

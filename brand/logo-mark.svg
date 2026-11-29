@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ankura"><title>Ankura</title><rect width="128" height="128" rx="34" fill="#FFC83D"/>
+<g stroke="#1B2A4E" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M64 101C52 93 36 91 21 95V62C36 58 52 60 64 69Z" fill="#fff"/>
+<path d="M64 101C76 93 92 91 107 95V62C92 58 76 60 64 69Z" fill="#fff"/>
+<path d="M64 69V47" fill="none"/>
+<path d="M64 50C52 50 40 42 38 27C52 26 62 34 64 50Z" fill="#1FA38A"/>
+<path d="M64 46C75 46 87 38 90 24C76 23 66 31 64 46Z" fill="#35C2A5"/>
+</g></svg>

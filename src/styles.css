@@ -1,0 +1,583 @@
+/* Ide tata letak: satu stage 16:9 layar penuh untuk presentasi, launcher fluid tanpa navbar. */
+:root {
+  --bg: #fff3d6;
+  --panel: #cdeaf4;
+  --ink: #1b2a4e;
+  --ink-2: #4a5679;
+  --coral: #ff6a57;
+  --teal: #1fa38a;
+  --sun: #ffc83d;
+  --paper: #ffffff;
+  --line: rgba(27, 42, 78, 0.14);
+  --font-ui: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-word: 'Andika', 'Lexend', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.screen {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(16px, 3.5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-size: clamp(30px, 4.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.sub {
+  font-size: clamp(17px, 2vw, 22px);
+  color: var(--ink-2);
+}
+
+.back {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--paper);
+  box-shadow: 0 2px 0 var(--line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.btn {
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 0;
+  font: 600 20px var(--font-ui);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-coral {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+/* Kelas */
+.grid-kelas {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+}
+
+@media (orientation: portrait) {
+  .grid-kelas {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+.tile {
+  border-radius: 32px;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-word);
+}
+
+.tile .num {
+  font-size: clamp(72px, 16vmin, 180px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tile .lbl {
+  font: 500 clamp(17px, 2.6vmin, 26px) var(--font-ui);
+}
+
+.tile-on {
+  background: var(--sun);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(27, 42, 78, 0.22);
+}
+
+.tile-off {
+  background: rgba(27, 42, 78, 0.06);
+  color: var(--ink-2);
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: 600 14px var(--font-ui);
+  background: rgba(27, 42, 78, 0.1);
+  color: var(--ink-2);
+}
+
+/* Mapel */
+.cards {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-auto-rows: minmax(260px, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.card {
+  background: var(--paper);
+  border-radius: 36px;
+  border: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  text-align: left;
+  min-height: 280px;
+}
+
+.card.on {
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(27, 42, 78, 0.16);
+}
+
+.card.off {
+  opacity: 0.62;
+}
+
+.card .name {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.card .meta {
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.blob {
+  width: 104px;
+  height: 104px;
+  border-radius: 32px;
+  display: grid;
+  place-items: center;
+}
+
+/* Bab */
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  flex: 0 1 150px;
+  width: 100%;
+  background: var(--paper);
+  border-radius: 32px;
+  border: 0;
+  padding: 18px 24px 18px 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+}
+
+.row.on {
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(27, 42, 78, 0.16);
+}
+
+.row.off {
+  opacity: 0.62;
+}
+
+.row .name {
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+}
+
+.row .desc {
+  font-size: 17px;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+
+.thumb {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.thumb-ph {
+  background: rgba(27, 42, 78, 0.08);
+}
+
+/* Sheet persiapan */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 42, 78, 0.38);
+  z-index: 10;
+}
+
+.sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sheet {
+  pointer-events: auto;
+  width: min(760px, 100%);
+  max-height: 92dvh;
+  overflow: auto;
+  background: var(--paper);
+  border-radius: 36px 36px 0 0;
+  padding: 12px clamp(20px, 4vw, 40px) calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grab {
+  align-self: center;
+  width: 64px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.grab::after {
+  content: '';
+  width: 48px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.sheet h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.sheet h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.sheet ul {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--panel);
+  font: 700 20px var(--font-word);
+}
+
+/* Player */
+.player {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  margin-left: -640px;
+  margin-top: -360px;
+  transform-origin: center;
+  font-family: var(--font-ui);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.zone {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  touch-action: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: transparent;
+  font: 600 19px var(--font-ui);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  padding: 24px;
+}
+
+/* Karakter */
+.mia-breathe {
+  animation: breathe 4.2s ease-in-out infinite;
+}
+
+.mia-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mia-breathe,
+  .mia-blink {
+    animation: none;
+  }
+}
+
+/* Banyak mapel: kartu lebih ringkas pada layar yang tidak terlalu tinggi */
+@media (max-height: 860px) {
+  .cards {
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .card {
+    min-height: 0;
+    padding: 18px 22px;
+    gap: 10px;
+  }
+  .card .blob {
+    width: 72px;
+    height: 72px;
+    border-radius: 24px;
+  }
+  .card .blob svg {
+    width: 44px;
+    height: 44px;
+  }
+  .card .name {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .card {
+    padding: 12px 16px;
+    gap: 6px;
+  }
+  .card .blob {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+  }
+  .card .blob svg {
+    width: 34px;
+    height: 34px;
+  }
+  .card .name {
+    font-size: 20px;
+  }
+  .card .meta {
+    font-size: 15px;
+  }
+}
+
+/* 9 mapel: lima kolom pada layar lebar agar cukup dua baris */
+@media (min-width: 1101px) {
+  .cards {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Splash */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 0;
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.splash-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2.4vh, 20px);
+  padding: 24px;
+}
+.splash-mark {
+  width: clamp(120px, 26vmin, 220px);
+  height: auto;
+  filter: drop-shadow(0 10px 0 rgba(27, 42, 78, 0.1));
+}
+.splash-word {
+  width: clamp(170px, 38vmin, 320px);
+  height: auto;
+}
+.splash-tag {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: clamp(12px, 2.2vmin, 18px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.splash-hint {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ink-2);
+  opacity: 0.8;
+}

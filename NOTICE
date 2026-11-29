@@ -1,0 +1,23 @@
+Required Notice: Copyright (c) 2026 [ISI NAMA PEMEGANG HAK CIPTA] (https://github.com/[OWNER]/ankura-belajar)
+
+Media belajar dilisensikan di bawah PolyForm Noncommercial License 1.0.0
+(lihat berkas LICENSE). Penggunaan komersial tidak diizinkan tanpa izin tertulis
+dari pemegang hak cipta.
+
+Komponen pihak ketiga
+---------------------
+Tidak termasuk dalam lisensi di atas dan tetap di bawah lisensi masing-masing:
+
+- React, React DOM        MIT
+- Motion (motion/react)   MIT
+- Vite, @vitejs/plugin-react, vite-plugin-singlefile   MIT
+- TypeScript              Apache-2.0
+- puppeteer-core (pengembangan)   Apache-2.0
+- Font Lexend, Andika, dan Amiri   SIL Open Font License 1.1.
+  Font dimuat dari Google Fonts saat aplikasi dibuka, tidak disertakan di repo ini.
+
+Bahan sumber
+------------
+Isi pelajaran disusun dari bahan ajar kurikulum kelas 1 SD/SDIT yang diberikan oleh
+guru. Hak atas bahan sumber tetap pada pemiliknya. Repo ini tidak berafiliasi dengan,
+dan tidak disahkan oleh, Kementerian Pendidikan atau penerbit buku mana pun.
