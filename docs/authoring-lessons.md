@@ -11,7 +11,7 @@ Alur dari dua berkas guru (`Kurikulum-N.md`, `Pembahasan-N.md`) sampai bab yang 
 
 ## 2. Tulis slide
 
-Berkas baru `src/<mapel>.ts`, mengikuti pola `src/senirupa.ts`:
+Berkas baru `src/content/<mapel>.ts`, mengikuti pola `src/content/senirupa.ts`:
 
 ```ts
 const build = (prefix, raw) => raw.map((s, k) => ({ ...s, id: `${prefix}-${k + 1}` }))
@@ -40,8 +40,8 @@ Setiap `SceneDef` memakai `notes`, keempatnya wajib:
 ## 4. Daftarkan
 
 1. Ekspor `Lesson` dari berkas mapel: `id`, `hash` (huruf kecil, tanpa tanda hubung, unik), `engine: 'slide'`, `title`, `desc`, `goals`, `chips`, `chipsLabel`, `scenes`, `doneTitle`, `thumb`, `steps`.
-2. Di `src/content.ts`: impor, lalu tambahkan ke `SUBJECTS` (bab ke mapel yang ada, atau mapel baru dengan `id`, `name`, `color`, `babs`).
-3. Mapel baru: tambah komponen ikon dan daftarkan di `ICONS` pada `src/Launcher.tsx`.
+2. Di `src/content/content.ts`: impor, lalu tambahkan ke `SUBJECTS` (bab ke mapel yang ada, atau mapel baru dengan `id`, `name`, `color`, `babs`).
+3. Mapel baru: tambah komponen ikon dan daftarkan di `ICONS` pada `src/screens/Launcher.tsx`.
 4. Ilustrasi: lihat `art-system.md`. Awalan baru perlu `case` di `Art()`.
 
 ## 5. Periksa

@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Tahap 2: server statis dengan Basic Auth, tanpa dependensi
+# Tahap 2: server statis, tanpa dependensi
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080

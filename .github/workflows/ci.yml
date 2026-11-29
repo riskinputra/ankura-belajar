@@ -17,5 +17,3 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check:content
-      - run: npm run test:auth
-      - run: npm run test:edge

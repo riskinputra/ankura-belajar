@@ -4,7 +4,7 @@
 
 React 19, Vite 8, TypeScript, `motion/react` untuk animasi, `vite-plugin-singlefile` agar hasil build berupa satu `dist/index.html`. Tanpa router, tanpa state global, tanpa backend. Alamat langsung memakai `location.hash`.
 
-## Model data (`src/content.ts`)
+## Model data (`src/content/content.ts`)
 
 ```
 Subject  { id, name, color, babs[] }
@@ -23,7 +23,7 @@ Slide    { id, scene, kind, heading?, big?, unit?, lines?, items?, rows?,
 - Engine `face` hanya dipakai satu bab (English "My Face and My Body", hash `presentasi`) dengan kamera yang menyorot bagian wajah. Semua bab lain memakai engine `slide`.
 - `lessonLabel` dan `lessonNotes` mengambil judul dan catatan guru untuk lembar sisi.
 
-## Layar (`src/App.tsx`, `src/Launcher.tsx`)
+## Layar (`src/app/App.tsx`, `src/screens/Launcher.tsx`)
 
 `App` menampilkan `Splash` sekali saat dibuka (dilewati untuk `#hash`, `?nosplash`, dan browser otomatis; `?splash=1` memaksanya). Setelah itu `App` membaca `#hash` saat dimuat. Jika cocok dengan `lesson.hash` (dan nomor langkah opsional), langsung membuka presentasi. Jika tidak, alur normal: KelasScreen, MapelScreen (kartu dari `SUBJECTS`, ikon dari `ICONS`), lembar persiapan, BabScreen, lalu `Player`, lalu `Done`.
 
@@ -33,7 +33,7 @@ Kartu mapel memakai grid 5 kolom di lebar lebih dari 1100 px, `auto-fit` di bawa
 
 Panggung tingginya tetap 720. Lebarnya `clamp(1280, 720 × rasio layar, 1760)`. Hook `useStage` menskalakannya ke jendela. Semua ukuran huruf dan jarak dalam piksel panggung, bukan piksel layar.
 
-## Mesin presentasi (`src/Player.tsx`)
+## Mesin presentasi (`src/player/Player.tsx`)
 
 - `SlideContent` memilih tata letak dari `kind`.
 - `Fit` mengecilkan konten yang tinggi (minimal skala 0,5) agar tidak menabrak tombol bawah.

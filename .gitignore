@@ -6,3 +6,4 @@ shots
 !.env.example
 *.zip
 .DS_Store
+.venv

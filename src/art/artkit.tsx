@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { pop } from './motion'
+import { pop } from '../lib/motion'
 
 export const INK = '#1B2A4E'
 export const CORAL = '#FF6A57'

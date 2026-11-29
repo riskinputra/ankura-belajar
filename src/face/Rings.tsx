@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import type { Ring } from './data'
-import { pop } from './motion'
+import { pop } from '../lib/motion'
 
 const CORAL = '#FF6A57'
 

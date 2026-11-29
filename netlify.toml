@@ -5,12 +5,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Login Basic Auth opsional. Aktif hanya jika BASIC_AUTH_USER dan BASIC_AUTH_PASS
-# diisi di Netlify (Site configuration > Environment variables). Lihat docs/deploy.md.
-[[edge_functions]]
-  path = "/*"
-  function = "basic-auth"
-
 [[headers]]
   for = "/*"
   [headers.values]

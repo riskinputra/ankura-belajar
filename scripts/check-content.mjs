@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import { loadContent } from './lessons.mjs'
 
 const { lessons } = await loadContent()
-const artSrc = fs.readFileSync('src/Art.tsx', 'utf8')
+const artSrc = fs.readFileSync('src/art/Art.tsx', 'utf8')
 const router = artSrc.slice(artSrc.indexOf('export function Art('))
 const known = new Set([...router.matchAll(/^    case '([a-z]+)':/gm)].map((m) => m[1]))
 const errors = []

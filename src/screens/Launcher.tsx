@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
-import { KELAS } from './data'
-import { SUBJECTS, type Bab, type Lesson, type Subject } from './content'
-import { Art } from './Art'
-import { Mia } from './Mia'
-import { buzz, pop, soft } from './motion'
+import { KELAS } from '../face/data'
+import { SUBJECTS, type Bab, type Lesson, type Subject } from '../content/content'
+import { Art } from '../art/Art'
+import { Mia } from '../face/Mia'
+import { buzz, pop, soft } from '../lib/motion'
 
 function Back({ onClick }: { onClick: () => void }) {
   return (

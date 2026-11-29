@@ -14,7 +14,7 @@ Membuka tiap slide (dan variasinya: Versi 2, tab Arab/Latin/Arti) di Chrome tanp
 - konten di bawah bilah kemajuan
 - elemen yang menimpa kontrol melayang
 
-Prasyarat: Chrome atau Chromium. `CHROME=/path/ke/chrome npm run audit` bila bukan `/usr/bin/google-chrome`. `ONLY=hash1,hash2` membatasi pelajaran. Jumlah slide dibaca otomatis dari `src/content.ts`. Seluruh audit butuh beberapa menit.
+Prasyarat: Chrome atau Chromium. `CHROME=/path/ke/chrome npm run audit` bila bukan `/usr/bin/google-chrome`. `ONLY=hash1,hash2` membatasi pelajaran. Jumlah slide dibaca otomatis dari `src/content/content.ts`. Seluruh audit butuh beberapa menit.
 
 Audit **tidak** menilai ilustrasi. Itu harus dilihat.
 

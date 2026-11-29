@@ -2,7 +2,7 @@
 
 ## Kunci ilustrasi
 
-Setiap slide punya `art: 'prefix:b:c:d'`. `src/Art.tsx` memecah kunci menjadi `a, b, c, d` dan memilih komponen dari `a` (awalan):
+Setiap slide punya `art: 'prefix:b:c:d'`. `src/art/Art.tsx` memecah kunci menjadi `a, b, c, d` dan memilih komponen dari `a` (awalan):
 
 | Awalan | Berkas | Isi |
 |---|---|---|
@@ -17,7 +17,7 @@ Contoh: `ar:this:ab` = komponen `This` dengan `c = 'ab'`. `mat:sub:6:2` = pengur
 
 Mapel baru = awalan baru: buat `ArtXxx.tsx`, tambah `case 'xx':` di router `Art()`, dan `npm run check:content` akan mengenalinya otomatis.
 
-## Primitif bersama (`src/artkit.tsx`)
+## Primitif bersama (`src/art/artkit.tsx`)
 
 `Pop` (muncul dengan pegas), `Glow` (lingkaran cahaya), `Label`, `Ground`, `Cloud`, `Sun`, `Tree`, `House`, `Heart`, `Check`, `Cross`, `Bubble`, `Clock`, warna `CORAL TEAL SUN INK LEAF WATER SKIN`, dan karakter orang.
 

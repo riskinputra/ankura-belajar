@@ -8,14 +8,12 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "start": "node server/server.mjs",
-    "test:auth": "node scripts/test-auth.mjs",
     "lessons": "node scripts/lessons.mjs",
     "check:content": "node scripts/check-content.mjs",
     "audit": "node scripts/audit-all.mjs",
     "shots": "node scripts/shots.mjs",
-    "verify": "npm run build && npm run check:content && npm run test:auth && npm run test:edge && npm run audit",
-    "docs:map": "node scripts/gen-curriculum-map.mjs",
-    "test:edge": "node scripts/test-edge.mjs"
+    "verify": "npm run build && npm run check:content && npm run audit",
+    "docs:map": "node scripts/gen-curriculum-map.mjs"
   },
   "dependencies": {
     "motion": "^14.14.0",

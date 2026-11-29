@@ -1,4 +1,4 @@
-import { STEPS as FACE_STEPS, type Notes, type Step } from './data'
+import { STEPS as FACE_STEPS, type Notes, type Step } from '../face/data'
 import { SHOLAT, ADAM, NUH } from './pai'
 import { ATURAN } from './pkn'
 import { MOTHER_LESSON, PLAY_LESSON } from './english'

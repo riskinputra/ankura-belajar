@@ -26,7 +26,7 @@ Hanya Kelas 1 yang aktif. Kelas 2 sampai 6 ditandai "Segera".
 
 - Ilustrasi datar (flat), tampak depan, warna hangat, bentuk membulat. Latar panel biru muda dengan lingkaran cahaya putih.
 - Karakter orang: kepala lonjong dengan telinga, alis, mata berkilau, senyum, pipi merona. Rambut berbeda per tokoh agar siluetnya terbaca. Hijab dibuat terpisah dari warna baju dan diberi lipatan.
-- Warna utama: `CORAL #FF6A57`, `TEAL #1FA38A`, `SUN #FFC83D`, `INK #1B2A4E`. Setiap mapel punya satu warna sendiri (lihat `SUBJECTS` di `src/content.ts`).
+- Warna utama: `CORAL #FF6A57`, `TEAL #1FA38A`, `SUN #FFC83D`, `INK #1B2A4E`. Setiap mapel punya satu warna sendiri (lihat `SUBJECTS` di `src/content/content.ts`).
 - Huruf: Lexend untuk antarmuka, Andika untuk huruf latin yang ramah baca-tulis, Amiri untuk Arab.
 - Panggung berukuran tetap tinggi 720, lebar 1280 sampai 1760 menyesuaikan rasio layar, lalu diskalakan ke layar.
 
@@ -41,7 +41,7 @@ Guru memberi dua berkas per mapel: `Kurikulum-N.md` (daftar tujuan) dan `Pembaha
 ## Hal sensitif
 
 - **Bacaan Al-Qur'an, doa, dan harakat** disalin persis dari sumber. Jangan mengetik ulang dari ingatan. Setelah mengubahnya, minta guru yang menguasai memeriksa.
-- **Kisah Nabi**: tokoh Nabi tidak digambarkan wajahnya secara detail. Ikuti pola yang sudah ada di `src/Art.tsx` (kasus `adam` dan `nuh`).
+- **Kisah Nabi**: tokoh Nabi tidak digambarkan wajahnya secara detail. Ikuti pola yang sudah ada di `src/art/Art.tsx` (kasus `adam` dan `nuh`).
 - **Hewan, makanan, dan benda** tetap sederhana dan netral. Tidak ada merek dan tidak ada tokoh berhak cipta.
 
 ## Lisensi
@@ -51,6 +51,6 @@ PolyForm Noncommercial 1.0.0: gratis untuk mengajar, rumah, sekolah, dan lembaga
 ## Batasan yang disengaja
 
 - Tidak ada backend, database, atau analitik. Aplikasi adalah satu berkas `dist/index.html`.
-- Basic Auth hanya ada di `server/server.mjs`. Berkas statis sendiri tidak bisa memasang login. Versi yang dipublikasikan sebagai artifact Claude tidak memakai Basic Auth.
+- Tidak ada login. Halaman bisa dibuka siapa pun yang punya alamatnya (keputusan pemilik, lihat `docs/decisions.md`).
 - Tidak ada pengujian unit. Mutu dijaga oleh `npm run check:content` dan `npm run audit` (lihat `docs/qa.md`).
 - Layar sangat kecil (di bawah sekitar 900 px lebar) hanya didukung secukupnya. Daftar mapel boleh di-scroll di sana.

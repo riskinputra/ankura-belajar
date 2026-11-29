@@ -1,4 +1,4 @@
-// Membuat docs/curriculum-map.md dari src/content.ts. Jalankan: npm run docs:map
+// Membuat docs/curriculum-map.md dari src/content/content.ts. Jalankan: npm run docs:map
 import fs from 'node:fs'
 import { loadContent } from './lessons.mjs'
 

@@ -5,7 +5,7 @@ import { IdSrArt } from './ArtId'
 import { TahArt, MatArt } from './ArtTM'
 import { ArArt } from './ArtAr'
 import { motion } from 'motion/react'
-import { pop } from './motion'
+import { pop } from '../lib/motion'
 import { Ark, Bubble, CORAL, Check, Clock, Cloud, Cross, Flame, Garden, Glow, Ground, Heart, House, INK, LEAF, Label, Mound, Person, Pop, SKIN, SUN, Shoe, Sun, TEAL, Tree, WATER, Waves, type Pt } from './artkit'
 
 /* ------------------------------------------------------------------ pose */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buat ulang aset merek: brand/*.svg, src/brandAssets.ts, dan ikon di index.html.
+"""Buat ulang aset merek: brand/*.svg, src/brand/brandAssets.ts, dan ikon di index.html.
 
 Satu sumber kebenaran untuk bentuk logo ada di berkas ini. Teks diubah menjadi path
 supaya tampil sama di GitHub, README, dan layar tanpa font terpasang.
@@ -103,7 +103,7 @@ def main():
         'colors': {'ink': INK, 'cream': CREAM, 'sun': SUN, 'teal': TEAL, 'leaf2': LEAF2},
         'wordmark': {'d': word_d, 'w': round(word_w, 1), 'h': 76},
     }
-    (ROOT / 'src/brandAssets.ts').write_text(
+    (ROOT / 'src/brand/brandAssets.ts').write_text(
         '// Dibuat oleh scripts/gen-brand.py. Jangan diedit tangan.\n'
         f'export const BRAND = {json.dumps(assets, indent=2, ensure_ascii=False)} as const\n'
     )

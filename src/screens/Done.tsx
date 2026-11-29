@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
-import type { Lesson } from './content'
-import { pop } from './motion'
+import type { Lesson } from '../content/content'
+import { pop } from '../lib/motion'
 
 const COLORS = ['#FF6A57', '#FFC83D', '#1FA38A', '#1B2A4E']
 

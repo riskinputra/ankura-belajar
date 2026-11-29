@@ -53,7 +53,6 @@
 - **Alamat langsung ke bab atau slide**, misalnya `/#keluargaku` atau `/#kurang-5`.
 - **Layar pembuka** dengan logo yang tumbuh. Ketuk untuk melewati. Tidak muncul pada alamat langsung `/#bab`.
 - **Tanpa pelacakan.** Tidak ada analitik, cookie, akun, atau penyimpanan progres.
-- **Login opsional** dengan Basic Auth (server Node, Docker, atau Netlify).
 
 ## Isi pelajaran
 
@@ -98,27 +97,18 @@ Font Lexend, Andika, dan Amiri dimuat dari Google Fonts, jadi perangkat perlu te
 2. Di Netlify: **Add new site, Import an existing project**, pilih repo. Pengaturan build terbaca otomatis dari `netlify.toml`.
 3. Selesai. Atau klik: `https://app.netlify.com/start/deploy?repository=https://github.com/riskinputra/ankura-belajar`
 
-**Memasang login di Netlify (gratis).** Edge Function `netlify/edge-functions/basic-auth.ts` menyalakan Basic Auth jika dua variabel ini diisi di *Site configuration, Environment variables*:
-
-| Variabel | Isi |
-|---|---|
-| `BASIC_AUTH_USER` | nama pengguna |
-| `BASIC_AUTH_PASS` | sandi panjang dan acak |
-
-Jika keduanya kosong, situs terbuka untuk umum. Jika hanya satu yang terisi, situs menjawab 503 (aman secara bawaan). Kredensial tidak pernah masuk repo.
-
 ### Server sendiri atau Docker
 
 ```bash
 npm run build
-BASIC_AUTH_USER=guru BASIC_AUTH_PASS='sandi-panjang-acak' npm start
+npm start
 
 # atau
 docker build -t ankura-belajar .
-docker run -p 8080:8080 -e BASIC_AUTH_USER=guru -e BASIC_AUTH_PASS='...' ankura-belajar
+docker run -p 8080:8080 ankura-belajar
 ```
 
-Pasang di belakang HTTPS. Rincian, variabel lingkungan, dan batasnya: [docs/deploy.md](docs/deploy.md).
+Pasang di belakang HTTPS. Rincian dan variabel lingkungan: [docs/deploy.md](docs/deploy.md).
 
 ## Perintah
 
@@ -126,24 +116,30 @@ Pasang di belakang HTTPS. Rincian, variabel lingkungan, dan batasnya: [docs/depl
 |---|---|
 | `npm run dev` | server pengembangan |
 | `npm run build` | cek tipe dan build satu berkas |
-| `npm start` | sajikan `dist/` dengan Basic Auth |
+| `npm start` | sajikan `dist/` lewat server Node |
 | `npm run lessons` | daftar mapel, bab, alamat langsung, jumlah slide |
 | `npm run check:content` | periksa struktur isi pelajaran |
 | `npm run audit` | audit tata letak di 4 ukuran layar (butuh Chrome) |
 | `npm run shots -- '[["hash",1]]'` | tangkapan layar panel ilustrasi ke `shots/` |
-| `npm run test:auth` | uji Basic Auth (server Node) |
-| `npm run test:edge` | uji Basic Auth (Edge Function Netlify) |
 | `npm run docs:map` | perbarui `docs/curriculum-map.md` |
-| `npm run verify` | build, check:content, test:auth, test:edge, audit |
+| `npm run verify` | build, check:content, audit |
 
 ## Struktur repo
 
 ```
 brand/                logo, favicon, dan gambar pratinjau (lihat brand/README.md)
-src/                  aplikasi: isi pelajaran per mapel, ilustrasi, pemutar presentasi
-server/               server statis dengan Basic Auth (Node, tanpa dependensi)
-netlify/              Edge Function Basic Auth untuk Netlify
-scripts/              pemeriksa isi, audit tata letak, tangkapan layar, uji auth
+src/
+  app/                App (rute layar), Splash
+  screens/            Kelas, Mapel, Bab (Launcher), Selesai (Done)
+  player/             pemutar presentasi (slide dan catatan guru)
+  face/               pelajaran wajah dan tubuh (kamera, data, Kid, Mia)
+  art/                ilustrasi SVG: Art (router) dan Art* per kelompok, artkit
+  content/            model data (content.ts) dan isi pelajaran per mapel
+  brand/              logo dan aset merek (brandAssets.ts dibuat scripts/gen-brand.py)
+  lib/                utilitas bersama (motion)
+  main.tsx, styles.css
+server/               server statis untuk dist/ (Node, tanpa dependensi)
+scripts/              pemeriksa isi, audit tata letak, tangkapan layar
 docs/                 arsitektur, sistem ilustrasi, menulis bab, QA, deploy, keputusan
 .agents/skills/       skill untuk agen AI pada tugas berulang
 AGENTS.md             petunjuk untuk agen AI
@@ -165,12 +161,12 @@ Nama **Ankura** (Sanskerta: tunas, benih yang baru tumbuh) dan logonya, buku ter
 | [docs/art-system.md](docs/art-system.md) | sistem ilustrasi dan karakter |
 | [docs/authoring-lessons.md](docs/authoring-lessons.md) | menulis bab baru dari sumber guru |
 | [docs/qa.md](docs/qa.md) | audit dan daftar periksa rilis |
-| [docs/deploy.md](docs/deploy.md) | Basic Auth, Docker, Netlify, HTTPS |
+| [docs/deploy.md](docs/deploy.md) | server Node, Docker, Netlify, HTTPS |
 | [docs/decisions.md](docs/decisions.md) | catatan keputusan dan perbaikan sumber |
 
 ## Bekerja dengan agen AI
 
-Repo ini disiapkan untuk agen AI: baca [AGENTS.md](AGENTS.md) (aturan dan perintah) dan [CONTEXT.md](CONTEXT.md). Skill untuk tugas berulang ada di `.agents/skills/` (`add-lesson`, `add-illustration`, `qa-audit`, `deploy-basic-auth`). Agar tersedia di semua proyek:
+Repo ini disiapkan untuk agen AI: baca [AGENTS.md](AGENTS.md) (aturan dan perintah) dan [CONTEXT.md](CONTEXT.md). Skill untuk tugas berulang ada di `.agents/skills/` (`add-lesson`, `add-illustration`, `qa-audit`). Agar tersedia di semua proyek:
 
 ```bash
 mkdir -p ~/.agents/skills

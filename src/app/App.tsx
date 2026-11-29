@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { BabScreen, KelasScreen, MapelScreen } from './Launcher'
-import { Player } from './Player'
-import { Done } from './Done'
+import { BabScreen, KelasScreen, MapelScreen } from '../screens/Launcher'
+import { Player } from '../player/Player'
+import { Done } from '../screens/Done'
 import { Splash } from './Splash'
-import { soft } from './motion'
-import { LESSONS, SUBJECTS, type Lesson, type Subject } from './content'
+import { soft } from '../lib/motion'
+import { LESSONS, SUBJECTS, type Lesson, type Subject } from '../content/content'
 
 type Screen = 'kelas' | 'mapel' | 'bab' | 'player' | 'selesai'
 

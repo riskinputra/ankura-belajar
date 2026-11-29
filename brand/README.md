@@ -31,7 +31,7 @@ Huruf: Lexend (nama 700, tagline 500). Di berkas SVG huruf sudah menjadi path.
 
 ## Mengganti nama atau bentuk
 
-Semua bentuk ada di `scripts/gen-brand.py`. Skrip membuat ulang `brand/*.svg`, `src/brandAssets.ts` (dipakai layar pembuka), dan ikon di `index.html`.
+Semua bentuk ada di `scripts/gen-brand.py`. Skrip membuat ulang `brand/*.svg`, `src/brand/brandAssets.ts` (dipakai layar pembuka), dan ikon di `index.html`.
 
 ```bash
 pip install fonttools
