@@ -79,14 +79,12 @@ Daftar lengkap beserta alamat langsung: [docs/curriculum-map.md](docs/curriculum
 Butuh Node 22 atau lebih baru.
 
 ```bash
-git clone https://github.com/OWNER/ankura-belajar.git
-cd REPO
+git clone https://github.com/riskinputra/ankura-belajar.git
+cd ankura-belajar
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # hasil: dist/index.html
 ```
-
-> Ganti `OWNER` dengan akun atau organisasi GitHub Anda.
 
 Font Lexend, Andika, dan Amiri dimuat dari Google Fonts, jadi perangkat perlu terhubung internet saat pertama dibuka. Tanpa internet, font cadangan sistem dipakai dan tampilan Arab bisa berbeda.
 
@@ -98,7 +96,7 @@ Font Lexend, Andika, dan Amiri dimuat dari Google Fonts, jadi perangkat perlu te
 
 1. Dorong repo ke GitHub.
 2. Di Netlify: **Add new site, Import an existing project**, pilih repo. Pengaturan build terbaca otomatis dari `netlify.toml`.
-3. Selesai. Atau klik: `https://app.netlify.com/start/deploy?repository=https://github.com/OWNER/ankura-belajar`
+3. Selesai. Atau klik: `https://app.netlify.com/start/deploy?repository=https://github.com/riskinputra/ankura-belajar`
 
 **Memasang login di Netlify (gratis).** Edge Function `netlify/edge-functions/basic-auth.ts` menyalakan Basic Auth jika dua variabel ini diisi di *Site configuration, Environment variables*:
 
