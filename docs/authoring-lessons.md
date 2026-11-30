@@ -11,7 +11,7 @@ Alur dari dua berkas guru (`Kurikulum-N.md`, `Pembahasan-N.md`) sampai bab yang 
 
 ## 2. Tulis slide
 
-Berkas baru `src/content/<mapel>.ts`, mengikuti pola `src/content/senirupa.ts`:
+Berkas baru `src/modules/<mapel>/content/kelas-N.ts` (N = kelas), mengikuti pola `src/modules/senirupa/content/kelas-1.ts`:
 
 ```ts
 const build = (prefix, raw) => raw.map((s, k) => ({ ...s, id: `${prefix}-${k + 1}` }))
@@ -40,15 +40,17 @@ Setiap `SceneDef` memakai `notes`, keempatnya wajib:
 ## 4. Daftarkan
 
 1. Ekspor `Lesson` dari berkas mapel: `id`, `hash` (huruf kecil, tanpa tanda hubung, unik), `engine: 'slide'`, `title`, `desc`, `goals`, `chips`, `chipsLabel`, `scenes`, `doneTitle`, `thumb`, `steps`.
-2. Di `src/content/content.ts`: impor, lalu tambahkan ke `SUBJECTS` (bab ke mapel yang ada, atau mapel baru dengan `id`, `name`, `color`, `babs`).
-3. Mapel baru: tambah komponen ikon dan daftarkan di `ICONS` pada `src/screens/Launcher.tsx`.
-4. Ilustrasi: lihat `art-system.md`. Awalan baru perlu `case` di `Art()`.
+2. Di `src/modules/<mapel>/index.ts`: impor lesson, lalu tambahkan bab ke `grades[N]` pada `ModuleDef`.
+3. Mapel baru: salin folder modul yang paling mirip, isi `index.ts` (`id`, `name`, `color`, `Icon`), tulis `Icon.tsx`, lalu tambahkan **satu baris** di `src/modules/index.ts` (urutan di sana = urutan tampil).
+4. Kelas baru untuk mapel yang sudah ada: tambah `content/kelas-N.ts` dan `grades: { N: [...] }`. Layar Kelas menyalakan kelas itu otomatis.
+5. Ilustrasi: lihat `art-system.md`. Awalan baru didaftarkan lewat `ModuleDef.art`.
 
 ## 5. Periksa
 
 ```bash
 npm run build
 npm run check:content
+npm run check:deps
 npm run shots -- '[["hashbaru",1],["hashbaru",5]]'   # lihat gambarnya
 ONLY=hashbaru npm run audit
 npm run docs:map

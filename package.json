@@ -1,18 +1,20 @@
 {
   "name": "ankura-belajar",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:offline": "tsc --noEmit && vite build --mode offline",
     "preview": "vite preview",
     "start": "node server/server.mjs",
     "lessons": "node scripts/lessons.mjs",
     "check:content": "node scripts/check-content.mjs",
+    "check:deps": "node scripts/check-deps.mjs",
     "audit": "node scripts/audit-all.mjs",
     "shots": "node scripts/shots.mjs",
-    "verify": "npm run build && npm run check:content && npm run audit",
+    "verify": "npm run build && npm run build:offline && npm run check:content && npm run check:deps && npm run audit",
     "docs:map": "node scripts/gen-curriculum-map.mjs"
   },
   "dependencies": {
@@ -37,7 +39,6 @@
   "keywords": [
     "education",
     "indonesia",
-    "sd",
     "sd",
     "presentation",
     "react",

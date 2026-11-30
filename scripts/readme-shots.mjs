@@ -35,7 +35,7 @@ if (FONTS) {
     else r.continue()
   })
 }
-const base = `file://${process.cwd()}/dist/index.html`
+const base = `file://${process.cwd()}/dist-offline/index.html`
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const shot = async (name) => {
   await wait(1800)

@@ -1,0 +1,20 @@
+// Satu sumber untuk warna dan font. Jangan menulis ulang nilai hex yang sudah ada di sini.
+export const INK = '#1B2A4E'
+export const CORAL = '#FF6A57'
+export const TEAL = '#1FA38A'
+export const SUN = '#FFC83D'
+export const SKIN = '#F1BE96'
+export const EARTH = '#B9794B'
+export const LEAF = '#4DB36B'
+export const WATER = '#5B9BD5'
+export const PINK = '#F59FB0'
+export const BLUE = '#3F7FB8'
+export const LILAC = '#8FA9E6'
+export const ORANGE = '#FF9F3D'
+export const GRAY = '#D3DAE6'
+export const GREEN = '#6BBF59'
+export const WOOD = '#C98F58'
+export const HIJAB = '#8E6CE0'
+
+export const WORD_FONT = 'var(--font-word)'
+export const AR_FONT = "'Amiri', 'Noto Naskh Arabic', serif"

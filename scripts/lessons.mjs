@@ -1,4 +1,4 @@
-// Memuat daftar pelajaran langsung dari src/content/content.ts (tanpa browser).
+// Memuat daftar pelajaran dari registry modul src/modules/index.ts (tanpa browser).
 // Dipakai oleh audit, pemeriksa konten, dan `npm run lessons`.
 import { createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
@@ -6,9 +6,10 @@ import { fileURLToPath } from 'node:url'
 export async function loadContent() {
   const server = await createServer({ configFile: false, logLevel: 'silent', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
   try {
-    const mod = await server.ssrLoadModule('/src/content/content.ts')
-    const subjects = mod.SUBJECTS.map((s) => ({ id: s.id, name: s.name, babs: s.babs.map((b) => ({ id: b.id, title: b.title, hash: b.lesson?.hash, engine: b.lesson?.engine, steps: b.lesson?.steps.length ?? 0, scenes: b.lesson?.scenes?.length ?? 0 })) }))
-    return { subjects, lessons: mod.LESSONS }
+    const mod = await server.ssrLoadModule('/src/modules/index.ts')
+    const art = await server.ssrLoadModule('/src/shared/art-kit/index.ts')
+    const subjects = mod.AVAILABLE_GRADES.flatMap((grade) => mod.subjectsFor(grade).map((s) => ({ grade, ...s }))).map((s) => ({ grade: s.grade, id: s.id, name: s.name, babs: s.babs.map((b) => ({ id: b.id, title: b.title, hash: b.lesson?.hash, engine: b.lesson?.engine, steps: b.lesson?.steps.length ?? 0, scenes: b.lesson?.scenes?.length ?? 0 })) }))
+    return { subjects, lessons: mod.LESSONS, artPrefixes: art.artPrefixes() }
   } finally {
     await server.close()
   }

@@ -15,7 +15,7 @@ for (const [vw, vh] of VPS) {
   for (const [lesson, n] of Object.entries(counts)) {
     for (let i = 1; i <= n; i++) {
       await p.goto('about:blank')
-      await p.goto(`file://${process.cwd()}/dist/index.html#${lesson}-${i}`, { waitUntil: 'load' })
+      await p.goto(`file://${process.cwd()}/dist-offline/index.html#${lesson}-${i}`, { waitUntil: 'load' })
       await w(900)
       const combos = await p.evaluate(() => {
         const tabs = [...document.querySelectorAll('[role=tablist][aria-label]')]

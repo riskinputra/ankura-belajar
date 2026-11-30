@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { BRAND } from '../brand/brandAssets'
-import { LogoMark, Wordmark } from '../brand/Logo'
+import { BRAND } from '../shared/brand/brandAssets'
+import { LogoMark, Wordmark } from '../shared/brand/Logo'
 
 /**
  * Layar pembuka. Tampil sekali setiap aplikasi dibuka, lalu masuk ke "Pilih kelas".

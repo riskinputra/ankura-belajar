@@ -26,7 +26,7 @@ Hanya Kelas 1 yang aktif. Kelas 2 sampai 6 ditandai "Segera".
 
 - Ilustrasi datar (flat), tampak depan, warna hangat, bentuk membulat. Latar panel biru muda dengan lingkaran cahaya putih.
 - Karakter orang: kepala lonjong dengan telinga, alis, mata berkilau, senyum, pipi merona. Rambut berbeda per tokoh agar siluetnya terbaca. Hijab dibuat terpisah dari warna baju dan diberi lipatan.
-- Warna utama: `CORAL #FF6A57`, `TEAL #1FA38A`, `SUN #FFC83D`, `INK #1B2A4E`. Setiap mapel punya satu warna sendiri (lihat `SUBJECTS` di `src/content/content.ts`).
+- Warna utama: `CORAL #FF6A57`, `TEAL #1FA38A`, `SUN #FFC83D`, `INK #1B2A4E`. Setiap mapel punya satu warna sendiri (lihat `color` pada `ModuleDef` di `src/modules/<mapel>/index.ts`).
 - Huruf: Lexend untuk antarmuka, Andika untuk huruf latin yang ramah baca-tulis, Amiri untuk Arab.
 - Panggung berukuran tetap tinggi 720, lebar 1280 sampai 1760 menyesuaikan rasio layar, lalu diskalakan ke layar.
 
@@ -41,7 +41,7 @@ Guru memberi dua berkas per mapel: `Kurikulum-N.md` (daftar tujuan) dan `Pembaha
 ## Hal sensitif
 
 - **Bacaan Al-Qur'an, doa, dan harakat** disalin persis dari sumber. Jangan mengetik ulang dari ingatan. Setelah mengubahnya, minta guru yang menguasai memeriksa.
-- **Kisah Nabi**: tokoh Nabi tidak digambarkan wajahnya secara detail. Ikuti pola yang sudah ada di `src/art/Art.tsx` (kasus `adam` dan `nuh`).
+- **Kisah Nabi**: tokoh Nabi tidak digambarkan wajahnya secara detail. Ikuti pola yang sudah ada di `src/modules/pai/art.tsx` (kasus `adam` dan `nuh`).
 - **Hewan, makanan, dan benda** tetap sederhana dan netral. Tidak ada merek dan tidak ada tokoh berhak cipta.
 
 ## Lisensi

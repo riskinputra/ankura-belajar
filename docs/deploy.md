@@ -1,6 +1,6 @@
 # Menyajikan Media belajar
 
-Aplikasi ini berupa berkas statis (`dist/index.html`). Tidak ada login, akun, atau backend. Siapa pun yang punya alamatnya bisa membuka halaman.
+Aplikasi ini berupa situs statis (`dist/index.html` dan `dist/assets/`). Tidak ada login, akun, atau backend. Siapa pun yang punya alamatnya bisa membuka halaman.
 
 ## Lokal atau server Node
 

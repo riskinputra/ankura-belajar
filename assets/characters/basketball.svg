@@ -1,0 +1,19 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M120 209C154.794 209 183 205.866 183 202C183 198.134 154.794 195 120 195C85.2061 195 57 198.134 57 202C57 205.866 85.2061 209 120 209Z" fill="#B0A6C7"/>
+<path d="M120 193C165.287 193 202 156.287 202 111C202 65.7127 165.287 29 120 29C74.7127 29 38 65.7127 38 111C38 156.287 74.7127 193 120 193Z" fill="#F9AD85"/>
+<mask id="mask0_2699_26600" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="38" y="29" width="164" height="164">
+<path d="M120 193C165.287 193 202 156.287 202 111C202 65.7127 165.287 29 120 29C74.7127 29 38 65.7127 38 111C38 156.287 74.7127 193 120 193Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_2699_26600)">
+<path d="M164 41C188 72 190 116 167 147C142 181 95 188 60 167C75 185 96 193 120 193C165 193 202 156 202 111C202 81 187 56 164 41Z" fill="#EF947C"/>
+</g>
+<mask id="mask1_2699_26600" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="38" y="29" width="164" height="164">
+<path d="M120 193C165.287 193 202 156.287 202 111C202 65.7127 165.287 29 120 29C74.7127 29 38 65.7127 38 111C38 156.287 74.7127 193 120 193Z" fill="white"/>
+</mask>
+<g mask="url(#mask1_2699_26600)">
+<path d="M119.999 29C107.999 80 131.999 142 119.999 193" stroke-width="3.5" stroke-linecap="round" stroke="#665065"/>
+<path d="M38 104C83 121 157 121 202 104" stroke-width="3.5" stroke-linecap="round" stroke="#665065"/>
+<path d="M83 37C50 77 50 145 83 185" stroke-width="3.5" stroke-linecap="round" stroke="#665065"/>
+<path d="M157 37C190 77 190 145 157 185" stroke-width="3.5" stroke-linecap="round" stroke="#665065"/>
+</g>
+</svg>

@@ -24,5 +24,8 @@ _Dibuat otomatis oleh `npm run docs:map`. Jangan diubah manual._
 | Informatika | Aku Berpikir | `#berpikir` | slide | 23 | 7 | 7/7 lengkap |
 | PJOK | Gerak Manipulatif | `#manipulatif` | slide | 15 | 7 | 7/7 lengkap |
 | PJOK | Permainan Bola Kecil | `#bolakecil` | slide | 12 | 5 | 5/5 lengkap |
+| Lingkungan dan Budaya Jakarta | Cemilan Khas Betawi | `#cemilan` | slide | 18 | 5 | 5/5 lengkap |
+| Lingkungan dan Budaya Jakarta | Alat Transportasi di Jakarta | `#transportasi` | slide | 17 | 5 | 5/5 lengkap |
+| Lingkungan dan Budaya Jakarta | Bahaya Banjir di Jakarta | `#banjir` | slide | 16 | 4 | 4/4 lengkap |
 
-Total: 20 bab, 470 slide.
+Total: 23 bab, 521 slide.

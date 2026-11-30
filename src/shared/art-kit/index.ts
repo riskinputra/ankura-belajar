@@ -1,0 +1,7 @@
+export * from './primitives'
+export { Actor } from './Actor'
+export { ActorSide, sideHand, sideFoot, type SidePose } from './ActorSide'
+export { Person, SoccerBall, Basketball, Doll, ToyCar, Character, type CharAct, type CharId } from './characters'
+export { Tooth } from './Tooth'
+export { Art, registerArt, artPrefixes } from './registry'
+export { ArtStage } from './ArtStage'

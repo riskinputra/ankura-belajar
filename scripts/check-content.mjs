@@ -1,11 +1,9 @@
 // Pemeriksa isi pelajaran. Gagal (exit 1) jika ada struktur yang rusak.
-import fs from 'node:fs'
 import { loadContent } from './lessons.mjs'
 
-const { lessons } = await loadContent()
-const artSrc = fs.readFileSync('src/art/Art.tsx', 'utf8')
-const router = artSrc.slice(artSrc.indexOf('export function Art('))
-const known = new Set([...router.matchAll(/^    case '([a-z]+)':/gm)].map((m) => m[1]))
+const { lessons, artPrefixes } = await loadContent()
+// Awalan ilustrasi yang sah = yang didaftarkan modul ke registry (registerArt melarang awalan ganda antar modul).
+const known = new Set(artPrefixes)
 const errors = []
 const warn = []
 const hashes = new Set()

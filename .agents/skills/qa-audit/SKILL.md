@@ -7,8 +7,8 @@ description: Memeriksa Media belajar sebelum selesai atau dirilis - build, struk
 
 Rincian di `docs/qa.md`.
 
-1. `npm run build` harus bersih.
-2. `npm run check:content` tanpa GALAT. Tambahkan `-- --verbose` untuk melihat catatan guru yang kosong.
+1. `npm run build` dan `npm run build:offline` harus bersih (audit dan shots memakai `dist-offline/`).
+2. `npm run check:content` dan `npm run check:deps` tanpa GALAT. Tambahkan `-- --verbose` untuk melihat catatan guru yang kosong.
 3. `ONLY=hash1,hash2 npm run audit` untuk bab yang disentuh, atau `npm run audit` untuk semuanya (beberapa menit). Perlu Chrome. `CHROME=/path` jika lokasinya berbeda. Hasil "bersih" di keempat ukuran.
 4. `npm run shots -- '[...]'` untuk slide yang gambarnya berubah, lalu **buka PNG-nya**. Audit tidak menilai gambar.
 5. Bila daftar mapel berubah: pastikan muat di 1280×720, 1733×800, dan 1024×768 tanpa scroll.

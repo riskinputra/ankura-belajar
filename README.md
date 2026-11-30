@@ -122,24 +122,22 @@ Pasang di belakang HTTPS. Rincian dan variabel lingkungan: [docs/deploy.md](docs
 | `npm run audit` | audit tata letak di 4 ukuran layar (butuh Chrome) |
 | `npm run shots -- '[["hash",1]]'` | tangkapan layar panel ilustrasi ke `shots/` |
 | `npm run docs:map` | perbarui `docs/curriculum-map.md` |
-| `npm run verify` | build, check:content, audit |
+| `npm run check:deps` | periksa aturan arsitektur modular |
+| `npm run build:offline` | satu berkas `dist-offline/index.html` (dipakai audit) |
+| `npm run verify` | build, build:offline, check:content, check:deps, audit |
 
 ## Struktur repo
 
 ```
 brand/                logo, favicon, dan gambar pratinjau (lihat brand/README.md)
 src/
-  app/                App (rute layar), Splash
-  screens/            Kelas, Mapel, Bab (Launcher), Selesai (Done)
-  player/             pemutar presentasi (slide dan catatan guru)
-  face/               pelajaran wajah dan tubuh (kamera, data, Kid, Mia)
-  art/                ilustrasi SVG: Art (router) dan Art* per kelompok, artkit
-  content/            model data (content.ts) dan isi pelajaran per mapel
-  brand/              logo dan aset merek (brandAssets.ts dibuat scripts/gen-brand.py)
-  lib/                utilitas bersama (motion)
-  main.tsx, styles.css
+  app/                App (alur layar), Splash, main, styles.css
+  features/           launcher (Kelas, Mapel, Bab), player (pemutar), done (Selesai)
+  modules/            satu folder per mapel: index, Icon, art, content/kelas-N
+    index.ts          registry modul, engine, subjectsFor, findLesson
+  shared/             core (tipe), design (token), art-kit, engines, ui, lib, brand
 server/               server statis untuk dist/ (Node, tanpa dependensi)
-scripts/              pemeriksa isi, audit tata letak, tangkapan layar
+scripts/              pemeriksa isi, pemeriksa arsitektur, audit tata letak, tangkapan layar
 docs/                 arsitektur, sistem ilustrasi, menulis bab, QA, deploy, keputusan
 .agents/skills/       skill untuk agen AI pada tugas berulang
 AGENTS.md             petunjuk untuk agen AI

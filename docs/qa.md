@@ -14,7 +14,7 @@ Membuka tiap slide (dan variasinya: Versi 2, tab Arab/Latin/Arti) di Chrome tanp
 - konten di bawah bilah kemajuan
 - elemen yang menimpa kontrol melayang
 
-Prasyarat: Chrome atau Chromium. `CHROME=/path/ke/chrome npm run audit` bila bukan `/usr/bin/google-chrome`. `ONLY=hash1,hash2` membatasi pelajaran. Jumlah slide dibaca otomatis dari `src/content/content.ts`. Seluruh audit butuh beberapa menit.
+Prasyarat: Chrome atau Chromium dan build satu berkas (`npm run build:offline`, karena audit membuka `dist-offline/index.html`). `CHROME=/path/ke/chrome npm run audit` bila bukan `/usr/bin/google-chrome`. `ONLY=hash1,hash2` membatasi pelajaran. Jumlah slide dibaca otomatis dari registry modul (`src/modules/index.ts`). Seluruh audit butuh beberapa menit.
 
 Audit **tidak** menilai ilustrasi. Itu harus dilihat.
 
@@ -33,7 +33,7 @@ PNG masuk `shots/`, memotong panel ilustrasi pada tampilan 1280×720. Periksa:
 
 ## Daftar mapel di berbagai layar
 
-Dengan 10 mapel, daftar harus muat tanpa scroll di 1280×720, 1733×800, dan 1024×768. Layar 844×390 boleh di-scroll. Lihat media query di akhir `src/styles.css`. Menambah mapel menambah kartu, jadi periksa lagi.
+Dengan 10 mapel, daftar harus muat tanpa scroll di 1280×720, 1733×800, dan 1024×768. Layar 844×390 boleh di-scroll. Lihat media query di akhir `src/app/styles.css`. Menambah mapel menambah kartu, jadi periksa lagi.
 
 ## Sebelum rilis
 

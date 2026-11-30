@@ -1,4 +1,4 @@
-# Tahap 1: build satu berkas dist/index.html
+# Tahap 1: build situs statis ke dist/
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./
