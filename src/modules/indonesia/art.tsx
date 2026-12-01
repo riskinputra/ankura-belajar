@@ -6,6 +6,17 @@ import { Actor, ActorSide, sideHand, type SidePose, CORAL, Check, Cross, Glow, G
 import { BLUE, GRAY, GREEN, LILAC, ORANGE, PINK, WOOD } from '../../shared/design/tokens'
 import type { ArtEntry, ArtProps } from '../../shared/core'
 
+/* Lengan kanan dilipat di siku, tangan menutup mulut (koordinat tubuh Actor: pinggul 0,0). */
+function SneezeArm() {
+  return (
+    <g fill="none" strokeLinecap="round">
+      <path d="M21 -44 L38 -30 L-8 -62" stroke={CORAL} strokeWidth={16} />
+      <path d="M21 -44 L38 -30 L-8 -62" stroke={shadeOf(CORAL)} strokeWidth={3} opacity={0.35} transform="translate(3 0)" />
+      <circle cx={-10} cy={-62} r={11} fill={SKIN} />
+    </g>
+  )
+}
+
 
 
 /* ---------------------------------------------------------------- ikon kecil */
@@ -442,7 +453,11 @@ function IdArt({ b, c }: { b: string; c: string }) {
       return (
         <g>
           <Ground />
-          <Pop delay={0.1}><Actor x={170} y={413} s={1.56} armL={165} armR={30} shirt={CORAL} /></Pop>
+          <Pop delay={0.1}>
+            <Actor x={170} y={413} s={1.56} armL={20} armR={-12} shirt={CORAL}>
+              <SneezeArm />
+            </Actor>
+          </Pop>
           <Bubble2 x={290} y={150} w={150} text="Hatsyi!" />
           <Pop delay={0.9}><Check x={330} y={290} r={30} /></Pop>
         </g>
