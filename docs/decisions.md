@@ -27,7 +27,7 @@ Karakter lama (lingkaran rambut + lengkung dahi) terlihat aneh. Digambar ulang d
 Skrip audit dulu berisi angka tangan per pelajaran dan sering usang. Sekarang `scripts/lessons.mjs` memuat registry `src/modules/index.ts` lewat Vite SSR dan audit memakai hasilnya.
 
 ## 2026-11-28 · Daftar mapel 5 kolom
-Dengan 9 sampai 10 mapel, grid otomatis menghasilkan 3 baris di 1280×720 dan harus di-scroll. Di lebar lebih dari 1100 px dipaksa 5 kolom (2 baris). Di layar 844×390 daftar tetap boleh di-scroll.
+Dengan 9 sampai 11 mapel, grid otomatis menghasilkan 3 baris di 1280×720 dan harus di-scroll. Di lebar lebih dari 1100 px dipaksa 5 kolom (2 baris). Di layar 844×390 daftar tetap boleh di-scroll.
 
 ## Perbaikan sumber (isi pelajaran)
 - **Bahasa Indonesia**: suku kata dalam materi "lo-mpat / lo-mba / lo-nceng" salah pisah. Diganti suku kata lo- yang benar dan guru diberi tahu.

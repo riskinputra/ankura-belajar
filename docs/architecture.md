@@ -80,7 +80,7 @@ Engine baru: buat di modul yang membutuhkannya, daftarkan lewat `ModuleDef.engin
 
 `App` menampilkan `Splash` sekali saat dibuka (dilewati untuk `#hash`, `?nosplash`, dan browser otomatis; `?splash=1` memaksanya). Lalu `App` membaca `#hash` saat dimuat; jika cocok dengan `lesson.hash` (`findLesson`, nomor langkah opsional `#hash-N`) langsung membuka presentasi pada kelas dan mapel yang benar. Jika tidak: KelasScreen, MapelScreen (kartu dari `subjectsFor(kelas)`, ikon dari `Subject.Icon`), lembar persiapan, BabScreen, `Player`, `Done`.
 
-Kartu mapel memakai grid 5 kolom di lebar lebih dari 1100 px, `auto-fit` di bawahnya, dengan media query yang memadatkan kartu agar 10 mapel muat tanpa scroll di 1280×720, 1733×800, dan 1024×768.
+Kartu mapel memakai grid 6 kolom di lebar 1000 px ke atas (11 mapel jadi 6 + 5), `auto-fit` di bawahnya. Layar mapel (`.screen-fit`) memakai tinggi tetap 100dvh agar baris kartu membagi sisa ruang, sehingga 11 mapel muat tanpa scroll di 1280×720, 1733×800, dan 1024×768.
 
 ## Panggung dan skala
 

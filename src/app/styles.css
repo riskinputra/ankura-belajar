@@ -476,6 +476,15 @@ p {
   }
 }
 
+/* Layar mapel: tinggi tetap, sisa ruang dibagi antar baris kartu */
+.screen-fit {
+  height: 100dvh;
+  box-sizing: border-box;
+}
+.screen-fit .cards {
+  min-height: 0;
+}
+
 /* Banyak mapel: kartu lebih ringkas pada layar yang tidak terlalu tinggi */
 @media (max-height: 860px) {
   .cards {
@@ -522,10 +531,10 @@ p {
   }
 }
 
-/* 9 mapel: lima kolom pada layar lebar agar cukup dua baris */
-@media (min-width: 1101px) {
+/* 11 mapel: enam kolom (6 + 5) agar dua baris muat tanpa scroll */
+@media (min-width: 1000px) {
   .cards {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 

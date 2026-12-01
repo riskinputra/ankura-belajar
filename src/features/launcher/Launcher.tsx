@@ -64,7 +64,7 @@ export function KelasScreen({ onPick }: { onPick: (grade: GradeId) => void }) {
 
 export function MapelScreen({ grade, onBack, onPick }: { grade: GradeId; onBack: () => void; onPick: (s: Subject) => void }) {
   return (
-    <main className="screen">
+    <main className="screen screen-fit">
       <div className="head">
         <Back onClick={onBack} />
         <div>

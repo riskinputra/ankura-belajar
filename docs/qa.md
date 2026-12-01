@@ -33,7 +33,7 @@ PNG masuk `shots/`, memotong panel ilustrasi pada tampilan 1280×720. Periksa:
 
 ## Daftar mapel di berbagai layar
 
-Dengan 10 mapel, daftar harus muat tanpa scroll di 1280×720, 1733×800, dan 1024×768. Layar 844×390 boleh di-scroll. Lihat media query di akhir `src/app/styles.css`. Menambah mapel menambah kartu, jadi periksa lagi.
+Dengan 11 mapel (kelas 1), daftar harus muat tanpa scroll di 1280×720, 1733×800, dan 1024×768. Layar 844×390 boleh di-scroll. Lihat media query di akhir `src/app/styles.css`. Menambah mapel menambah kartu, jadi periksa lagi.
 
 ## Sebelum rilis
 
