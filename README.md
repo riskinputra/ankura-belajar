@@ -20,7 +20,7 @@
 
 <p align="center">
   <img src="docs/images/splash.png" alt="Layar pembuka Ankura: buku terbuka dengan tunas" width="48%">
-  <img src="docs/images/mapel.png" alt="Layar pilih mata pelajaran: 10 mapel" width="48%">
+  <img src="docs/images/mapel.png" alt="Layar pilih mata pelajaran kelas 1" width="48%">
 </p>
 <p align="center">
   <img src="docs/images/slide-arab.png" alt="Slide Bahasa Arab: Ini kakekku, dengan tulisan Arab berharakat" width="48%">
